@@ -2648,6 +2648,9 @@ setInterval(() => {
         lastAttemptTime = Date.now();
     }
 }, 15000);
+ // Track attempts for stuck detection
+const origUpdateHud = updateHud;
+updateHud = function() { lastAttemptTime = Date.now(); origUpdateHud(); };
 </script>
 </body>
 </html>
