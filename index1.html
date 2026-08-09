@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Here For Something Cool</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Creepster&family=Orbitron:wght@400;700;900&family=VT323&family=Nosifer&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-green: #39ff14;
+            --neon-yellow: #ffff00;
+            --neon-orange: #ff6600;
+            --dark-bg: #0a0a0a;
+            --glitch-red: #ff0040;
+            --glitch-blue: #0040ff;
+            --blood-red: #8b0000;
+        }
+
+        html, body {
+            background: var(--dark-bg);
+            color: white;
+            font-family: 'VT323', monospace;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            cursor: default;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* ===== CUSTOM CURSORS ===== */
+        .cursor-chaos { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>💀</text></svg>") 16 16, auto; }
+        .cursor-fire { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>🔥</text></svg>") 16 16, auto; }
+        .cursor-eye { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>👁️</text></svg>") 16 16, auto; }
+
+        /* ===== MASSIVE ANIMATION LIBRARY ===== */
+        @keyframes glitch {
+            0% { transform: translate(0) skew(0deg); }
+            2% { transform: translate(-3px, 3px) skew(0.5deg); }
+            4% { transform: translate(3px, -1px) skew(-0.5deg); }
+            6% { transform: translate(0) skew(0); }
+            20% { transform: translate(-2px, 1px) skew(0.3deg); }
+            22% { transform: translate(2px, -3px) skew(-0.3deg); }
+            24% { transform: translate(0) skew(0); }
+            50% { transform: translate(1px, 2px) skew(0.2deg); }
+            52% { transform: translate(-1px, -2px) skew(-0.2deg); }
+            54% { transform: translate(0) skew(0); }
+            100% { transform: translate(0) skew(0); }
+        }
+
+        @keyframes glitchText {
+            0% { text-shadow: 2px 0 var(--glitch-red), -2px 0 var(--glitch-blue); clip-path: inset(40% 0 61% 0); }
+            10% { text-shadow: -2px 0 var(--glitch-red), 2px 0 var(--glitch-blue); clip-path: inset(20% 0 40% 0); }
+            20% { text-shadow: 2px 2px var(--glitch-red), -2px -2px var(--glitch-blue); clip-path: inset(80% 0 5% 0); }
+            30% { clip-path: inset(10% 0 85% 0); }
+            40% { clip-path: inset(50% 0 30% 0); }
+            50% { text-shadow: -3px 0 var(--glitch-red), 3px 0 var(--glitch-blue); clip-path: inset(0); }
+            100% { text-shadow: 2px 0 var(--glitch-red), -2px 0 var(--glitch-blue); clip-path: inset(0); }
+        }
+
+        @keyframes heavyGlitch {
+            0% { transform: translate(0) scale(1); filter: hue-rotate(0deg); }
+            5% { transform: translate(-20px, 10px) scale(1.02) skewX(5deg); filter: hue-rotate(90deg); }
+            10% { transform: translate(15px, -5px) scale(0.98) skewX(-3deg); filter: hue-rotate(180deg); }
+            15% { transform: translate(-5px, 15px) scale(1.01); filter: hue-rotate(270deg); }
+            20% { transform: translate(0) scale(1); filter: hue-rotate(360deg); }
+            100% { transform: translate(0) scale(1); filter: hue-rotate(0deg); }
+        }
+
+        @keyframes screenTear {
+            0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            5% { clip-path: polygon(0 0, 100% 0, 100% 33%, 5% 33%, 5% 34%, 100% 34%, 100% 100%, 0 100%); }
+            10% { clip-path: polygon(0 0, 100% 0, 100% 60%, -3% 60%, -3% 62%, 100% 62%, 100% 100%, 0 100%); }
+            15% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            3% { opacity: 0.1; }
+            6% { opacity: 1; }
+            7% { opacity: 0.3; }
+            8% { opacity: 1; }
+            40% { opacity: 1; }
+            42% { opacity: 0.6; }
+            43% { opacity: 1; }
+            80% { opacity: 1; }
+            82% { opacity: 0.2; }
+            83% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(3deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+            75% { transform: translateY(-35px) rotate(2deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-15px) rotate(-2deg); }
+            20% { transform: translateX(15px) rotate(2deg); }
+            30% { transform: translateX(-12px) rotate(-1deg); }
+            40% { transform: translateX(12px) rotate(1deg); }
+            50% { transform: translateX(-8px); }
+            60% { transform: translateX(8px); }
+        }
+
+        @keyframes violentShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-25px, 15px) rotate(-5deg); }
+            20% { transform: translate(20px, -10px) rotate(3deg); }
+            30% { transform: translate(-15px, -20px) rotate(-3deg); }
+            40% { transform: translate(25px, 10px) rotate(5deg); }
+            50% { transform: translate(-10px, 5px) rotate(-2deg); }
+            60% { transform: translate(15px, -15px) rotate(4deg); }
+            70% { transform: translate(-20px, 10px) rotate(-4deg); }
+            80% { transform: translate(10px, -5px) rotate(2deg); }
+            90% { transform: translate(-5px, 15px) rotate(-1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan), 0 0 80px var(--neon-cyan); }
+            50% { text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink); }
+        }
+
+        @keyframes scanline {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        @keyframes rgbSplit {
+            0% { text-shadow: -2px 0 red, 2px 0 cyan; }
+            25% { text-shadow: 2px 0 red, -2px 0 cyan; }
+            50% { text-shadow: -2px 2px red, 2px -2px cyan; }
+            75% { text-shadow: 2px -2px red, -2px 2px cyan; }
+            100% { text-shadow: -2px 0 red, 2px 0 cyan; }
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeInSlow {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            50% { transform: scale(1.3) rotate(5deg); }
+            70% { transform: scale(0.9) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-150%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes blink {
+            0%, 45% { opacity: 1; }
+            50%, 95% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes marqueeScroll {
+            from { transform: translateX(100vw); }
+            to { transform: translateX(-200%); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes dropBounce {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(10px) rotate(180deg); opacity: 1; }
+            70% { transform: translateY(-30px) rotate(250deg); }
+            85% { transform: translateY(5px) rotate(340deg); }
+            100% { transform: translateY(0) rotate(360deg); opacity: 1; }
+        }
+
+        @keyframes melt {
+            0% { transform: scaleY(1) scaleX(1); filter: blur(0); opacity: 1; }
+            30% { transform: scaleY(1.3) scaleX(0.8); filter: blur(1px); }
+            60% { transform: scaleY(0.5) scaleX(1.5) translateY(30%); filter: blur(3px); opacity: 0.5; }
+            100% { transform: scaleY(0) scaleX(2) translateY(100%); filter: blur(8px); opacity: 0; }
+        }
+
+        @keyframes portalSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); box-shadow: 0 0 30px var(--neon-cyan), inset 0 0 30px rgba(0,255,255,0.3); }
+            50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.15); box-shadow: 0 0 60px var(--neon-pink), inset 0 0 40px rgba(255,0,255,0.3); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); box-shadow: 0 0 30px var(--neon-cyan), inset 0 0 30px rgba(0,255,255,0.3); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { border-right-color: transparent; }
+            50% { border-right-color: var(--neon-green); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes invertFlash {
+            0% { filter: invert(0); }
+            50% { filter: invert(1); }
+            100% { filter: invert(0); }
+        }
+
+        @keyframes matrixRain {
+            0% { transform: translateY(-100%); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px currentColor; }
+            50% { box-shadow: 0 0 30px currentColor, 0 0 60px currentColor; }
+        }
+
+        @keyframes rotateHue {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes eyeFollow {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(3px, -3px); }
+            50% { transform: translate(-3px, 2px); }
+            75% { transform: translate(2px, 3px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes creepyZoom {
+            0% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.5); opacity: 0.3; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes warningFlash {
+            0%, 100% { background: transparent; }
+            50% { background: rgba(255, 0, 0, 0.15); }
+        }
+
+        @keyframes textScramble {
+            0% { opacity: 1; }
+            10% { opacity: 0.5; transform: skewX(5deg); }
+            20% { opacity: 1; transform: skewX(0); }
+            100% { opacity: 1; }
+        }
+
+        @keyframes staticNoise {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 100%; }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { border-color: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+            33% { border-color: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+            66% { border-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+        }
+
+        /* ===== OVERLAYS ===== */
+        .scanline-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 3px);
+        }
+        .scanline-overlay::after {
+            content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 200%;
+            background: linear-gradient(transparent 50%, rgba(0,255,255,0.04) 50%);
+            animation: scanline 4s linear infinite;
+        }
+
+        .static-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9997; opacity: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+            animation: staticNoise 0.1s steps(10) infinite;
+            transition: opacity 0.3s;
+        }
+
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9996;
+            background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.8) 100%);
+        }
+
+        /* Cursor trail */
+        .cursor-trail {
+            position: fixed; width: 8px; height: 8px; border-radius: 50%;
+            pointer-events: none; z-index: 9995;
+            transition: opacity 0.5s;
+        }
+
+        /* ===== MATRIX RAIN ===== */
+        .matrix-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9990; overflow: hidden;
+            display: none;
+        }
+        .matrix-char {
+            position: absolute; color: var(--neon-green); font-family: 'VT323', monospace;
+            font-size: 16px; opacity: 0.6;
+            animation: matrixRain linear infinite;
+        }
+
+        /* ===== CREEPY EYES ===== */
+        .creepy-eye {
+            position: fixed; font-size: 40px; pointer-events: none; z-index: 9991;
+            opacity: 0; transition: opacity 2s;
+            animation: eyeFollow 3s ease infinite;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none; width: 100vw; height: 100vh;
+            position: relative; overflow: hidden;
+        }
+        .screen.active {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+
+        /* ===== INTRO SCREEN ===== */
+        #intro-screen {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0030 50%, #0a0a0a 100%);
+        }
+
+        .intro-wrapper {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .intro-title {
+            font-family: 'Nosifer', cursive;
+            font-size: clamp(1.2rem, 4vw, 2.8rem);
+            text-align: center;
+            animation: glitchText 3s infinite, neonPulse 2s infinite;
+            color: white; margin-bottom: 10px;
+        }
+
+        .intro-subtitle {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.5rem, 1.5vw, 0.8rem);
+            color: var(--neon-pink);
+            text-align: center; margin-bottom: 50px;
+            animation: fadeIn 1s ease 0.5s both;
+            letter-spacing: 3px;
+        }
+
+        .suspicious-link {
+            font-family: 'VT323', monospace;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--neon-green); text-decoration: underline;
+            cursor: pointer; padding: 20px 40px;
+            border: 2px solid var(--neon-green);
+            background: rgba(57,255,20,0.05);
+            transition: all 0.3s; position: relative;
+            animation: fadeIn 1s ease 1s both, breathe 3s ease infinite;
+        }
+        .suspicious-link:hover {
+            background: rgba(57,255,20,0.2);
+            box-shadow: 0 0 40px var(--neon-green), 0 0 80px var(--neon-green);
+            transform: scale(1.08);
+            text-shadow: 0 0 20px var(--neon-green);
+        }
+        .suspicious-link::before {
+            content: ''; position: absolute; top: -2px; left: -2px;
+            right: -2px; bottom: -2px; border: 1px solid var(--neon-green);
+            animation: borderGlow 3s infinite;
+        }
+
+        .warning-text {
+            position: absolute; bottom: 30px;
+            font-size: 0.65rem; color: rgba(255,255,255,0.1);
+            text-align: center; animation: fadeInSlow 3s ease 2s both;
+            max-width: 80%;
+        }
+
+        .particle-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden;
+        }
+        .particle {
+            position: absolute; width: 3px; height: 3px;
+            background: var(--neon-cyan); border-radius: 50%;
+            opacity: 0.4; animation: float 6s ease infinite;
+        }
+
+        /* ===== SCARY TRANSITION ===== */
+        #scary-transition {
+            background: #000; z-index: 100;
+        }
+
+        .scary-text {
+            font-family: 'Nosifer', cursive;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: var(--glitch-red);
+            animation: heavyGlitch 0.3s infinite, flicker 2s infinite;
+            text-align: center;
+        }
+
+        .scary-subtext {
+            font-family: 'VT323', monospace;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            color: rgba(255,255,255,0.5);
+            margin-top: 20px; text-align: center;
+            animation: fadeIn 0.5s ease 1s both;
+        }
+
+        .typing-text {
+            font-family: 'VT323', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            color: var(--neon-green);
+            border-right: 3px solid var(--neon-green);
+            animation: cursorBlink 0.7s infinite;
+            overflow: hidden; white-space: nowrap;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* ===== TRANSITION SCREEN ===== */
+        #transition-screen {
+            background: #000; z-index: 100;
+        }
+        .transition-content {
+            text-align: center;
+        }
+        .transition-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1rem, 3.5vw, 2rem);
+            color: var(--neon-cyan);
+            animation: rgbSplit 0.3s infinite;
+        }
+        .transition-universe {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.6rem, 2vw, 1rem);
+            color: var(--neon-pink);
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease 0.3s both;
+        }
+        .transition-warning {
+            font-family: 'VT323', monospace;
+            color: var(--neon-orange);
+            margin-top: 30px;
+            animation: blink 1s infinite;
+        }
+
+        /* ===== HUD ===== */
+        .game-hud {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 8px 15px; display: none;
+            justify-content: space-between; align-items: center;
+            z-index: 1000; font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.4rem, 1.2vw, 0.6rem);
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 100%);
+            border-bottom: 2px solid;
+            animation: borderGlow 5s infinite;
+        }
+        .hud-universe { color: var(--neon-cyan); }
+        .hud-attempts { color: var(--neon-orange); }
+        .hud-roast {
+            color: var(--neon-pink); max-width: 40%; text-align: center;
+            font-family: 'VT323', monospace; font-size: clamp(0.7rem, 1.5vw, 1rem);
+            animation: textScramble 5s infinite;
+        }
+        .hud-timer { color: var(--neon-green); }
+
+        /* ===== ROAST BUBBLE ===== */
+        .roast-bubble {
+            position: fixed; background: rgba(0,0,0,0.95);
+            color: var(--neon-pink); padding: 15px 25px;
+            border-radius: 15px; border: 2px solid var(--neon-pink);
+            font-family: 'VT323', monospace;
+            font-size: clamp(0.9rem, 2vw, 1.3rem);
+            z-index: 2000; animation: popIn 0.3s ease;
+            max-width: 350px; text-align: center;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(255,0,255,0.3);
+        }
+        .roast-bubble::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--neon-pink);
+        }
+
+        /* ===== ACHIEVEMENT ===== */
+        .achievement-popup {
+            position: fixed; top: 70px; right: 20px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.95), rgba(20,0,40,0.95));
+            border: 2px solid gold; border-radius: 15px;
+            padding: 15px 20px; z-index: 3000;
+            animation: slideDown 0.5s ease;
+            max-width: 300px;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+        .achievement-popup .trophy { font-size: 2rem; }
+        .achievement-popup .ach-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.55rem; color: gold; margin-top: 5px;
+        }
+        .achievement-popup .ach-desc {
+            font-family: 'VT323', monospace;
+            font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 5px;
+        }
+
+        /* ===== UNIVERSE 1: CLASSIC DISASTER ===== */
+        #universe-1 {
+            background: #000080;
+            animation: rotateHue 10s linear infinite;
+        }
+
+        .u1-chaos-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                45deg, transparent, transparent 10px,
+                rgba(255,0,255,0.1) 10px, rgba(255,0,255,0.1) 20px
+            );
+            animation: rainbow 5s linear infinite;
+        }
+
+        .fake-popup {
+            position: absolute;
+            background: linear-gradient(180deg, #000080 28px, #c0c0c0 28px);
+            border: 3px outset #dfdfdf;
+            min-width: 180px; max-width: 320px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.7);
+            z-index: 10; animation: dropBounce 0.6s ease;
+        }
+        .popup-titlebar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white; padding: 4px 8px;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 11px; font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .popup-close {
+            background: #c0c0c0; border: 2px outset #dfdfdf;
+            width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 11px; font-weight: bold; color: black;
+        }
+        .popup-close:hover { background: #ff0000; color: white; }
+        .popup-close:active { border: 2px inset #dfdfdf; }
+        .popup-content {
+            padding: 15px; text-align: center;
+            font-family: 'Segoe UI', sans-serif; font-size: 12px; color: black;
+        }
+        .popup-btn {
+            background: #c0c0c0; border: 2px outset #dfdfdf;
+            padding: 4px 16px; margin: 3px; cursor: pointer;
+            font-family: 'Segoe UI', sans-serif; font-size: 11px;
+        }
+        .popup-btn:hover { background: #d0d0d0; }
+        .popup-btn:active { border: 2px inset #dfdfdf; }
+
+        .hidden-exit-1 {
+            position: absolute; background: var(--neon-green);
+            color: black; padding: 12px 24px;
+            font-family: 'Press Start 2P', cursive; font-size: 0.6rem;
+            cursor: pointer; z-index: 50; display: none;
+            border: 3px solid white; animation: pulse 1s infinite;
+            border-radius: 5px;
+        }
+
+        .fake-ad {
+            position: absolute; padding: 10px;
+            font-family: 'Comic Sans MS', cursive; font-size: 13px;
+            text-align: center; border: 3px solid gold; z-index: 3;
+            animation: blink 0.3s infinite;
+        }
+        .fake-ad.style1 {
+            background: linear-gradient(45deg, #ff6600, #ff0066); color: white;
+        }
+        .fake-ad.style2 {
+            background: linear-gradient(45deg, #00ff00, #ffff00); color: black;
+        }
+
+        .marquee-banner {
+            position: absolute; bottom: 30px; width: 100%;
+            background: red; color: yellow;
+            font-family: 'Comic Sans MS', cursive; font-size: 18px;
+            padding: 8px 0; white-space: nowrap; overflow: hidden; z-index: 2;
+        }
+        .marquee-text {
+            display: inline-block;
+            animation: marqueeScroll 8s linear infinite;
+        }
+
+        .visitor-counter {
+            position: absolute; top: 40px; left: 10px;
+            font-family: 'Comic Sans MS', cursive;
+            color: lime; font-size: 10px;
+            background: black; padding: 5px;
+            border: 1px solid lime; z-index: 2;
+        }
+
+        .under-construction {
+            position: absolute; bottom: 60px; right: 10px;
+            font-size: 12px; color: yellow;
+            font-family: 'Comic Sans MS', cursive; z-index: 2;
+            animation: blink 1s infinite;
+        }
+
+        /* ===== UNIVERSE 2: ZERO GRAVITY ===== */
+        #universe-2 {
+            background: radial-gradient(ellipse at center, #0d0221 0%, #0a0a2e 30%, #000 100%);
+        }
+
+        .star {
+            position: absolute; border-radius: 50%; background: white;
+        }
+        .star.twinkle { animation: blink 2s ease infinite; }
+
+        .nebula {
+            position: absolute; border-radius: 50%;
+            filter: blur(40px); opacity: 0.15;
+        }
+
+        .floating-card {
+            position: absolute; cursor: grab;
+            background: rgba(255,255,255,0.08);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px; padding: 15px 20px;
+            color: white; font-family: 'VT323', monospace;
+            font-size: 1rem;
+            animation: float 5s ease infinite;
+            z-index: 10; -webkit-user-select: none; user-select: none;
+            transition: box-shadow 0.3s;
+        }
+        .floating-card:hover {
+            box-shadow: 0 0 20px rgba(0,255,255,0.3);
+            border-color: var(--neon-cyan);
+        }
+        .floating-card:active { cursor: grabbing; }
+        .floating-card.stacked {
+            animation: none; pointer-events: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57,255,20,0.3);
+        }
+
+        .exit-door {
+            position: absolute; width: 70px; height: 90px;
+            background: linear-gradient(180deg, #5a3a1a, #3a2210);
+            border: 3px solid #8B6914; border-radius: 5px 5px 0 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; z-index: 20;
+            box-shadow: 0 0 20px rgba(139,105,20,0.5);
+            transition: all 0.3s;
+        }
+        .exit-door.reachable {
+            cursor: pointer;
+            animation: pulse 1s infinite;
+            box-shadow: 0 0 40px rgba(57,255,20,0.5);
+            border-color: var(--neon-green);
+        }
+
+        .stack-zone {
+            position: absolute; bottom: 0; width: 140px; height: 15px;
+            background: rgba(0,255,255,0.1);
+            border: 2px dashed rgba(0,255,255,0.4);
+            border-bottom: none; z-index: 5;
+            left: 50%; transform: translateX(-50%);
+        }
+        .stack-label {
+            position: absolute; bottom: 20px; left: 50%;
+            transform: translateX(-50%); font-size: 0.8rem;
+            color: rgba(0,255,255,0.4); white-space: nowrap;
+            font-family: 'VT323', monospace;
+        }
+
+        /* ===== UNIVERSE 3: ONE BUTTON ===== */
+        #universe-3 { background: #fff; transition: all 0.5s; }
+
+        .the-one-button {
+            padding: 20px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white; border: none; border-radius: 12px;
+            cursor: pointer; z-index: 10; position: relative;
+            box-shadow: 0 8px 25px rgba(255,0,0,0.4);
+            transition: all 0.2s;
+        }
+        .the-one-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(255,0,0,0.6);
+        }
+        .the-one-button:active {
+            transform: scale(0.95);
+        }
+
+        .fake-button {
+            position: absolute; padding: 15px 35px;
+            font-family: 'Orbitron', sans-serif; font-size: 1rem;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white; border: none; border-radius: 12px;
+            cursor: pointer; animation: popIn 0.4s ease; z-index: 5;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+        }
+
+        .secret-pixel {
+            position: absolute; width: 6px; height: 6px;
+            background: #f0f0f0; cursor: pointer; z-index: 100;
+            border-radius: 50%; transition: all 0.3s;
+        }
+        .secret-pixel:hover {
+            width: 30px; height: 30px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 30px var(--neon-cyan), 0 0 60px var(--neon-cyan);
+        }
+
+        .clue-text {
+            position: absolute; font-family: 'VT323', monospace;
+            font-size: 0.8rem; animation: fadeIn 0.5s ease;
+        }
+
+        .u3-counter {
+            position: absolute; top: 80px; left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem; color: rgba(0,0,0,0.2);
+            transition: color 0.3s;
+        }
+
+        /* ===== UNIVERSE 4: FORM ===== */
+        #universe-4 {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+        }
+
+        .evil-form-container {
+            background: rgba(255,255,255,0.03);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px; padding: 30px;
+            width: min(90%, 430px);
+            animation: fadeIn 0.5s ease;
+            position: relative;
+        }
+        .form-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            color: var(--neon-cyan); text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+            display: block; color: var(--neon-pink);
+            font-size: 1rem; margin-bottom: 5px;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 10px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px; color: white;
+            font-family: 'VT323', monospace;
+            font-size: 1.1rem; outline: none;
+            transition: all 0.3s;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        }
+        .submit-btn {
+            width: 100%; padding: 12px;
+            background: linear-gradient(135deg, var(--neon-pink), #8800ff);
+            border: none; border-radius: 8px; color: white;
+            font-family: 'Orbitron', sans-serif; font-size: 1rem;
+            cursor: pointer; margin-top: 10px; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 25px rgba(255,0,255,0.4);
+        }
+        .submit-btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg); transition: 0.5s;
+        }
+        .submit-btn:hover::after { left: 100%; }
+
+        .password-req {
+            font-size: 0.8rem; color: var(--neon-orange);
+            margin-top: 5px; animation: textScramble 3s infinite;
+        }
+        .form-error {
+            color: var(--glitch-red); text-align: center;
+            margin-top: 10px; animation: shake 0.5s ease;
+            font-size: 1.1rem;
+        }
+        .form-hint {
+            color: rgba(255,255,255,0.15); font-size: 0.75rem;
+            text-align: center; margin-top: 15px;
+            transition: all 1s;
+        }
+
+        .delete-hint {
+            position: absolute; bottom: 15px;
+            color: rgba(255,255,255,0.04); font-size: 0.65rem;
+            text-align: center; width: 100%;
+        }
+
+        /* Custom context menu */
+        .custom-context-menu {
+            position: fixed; background: rgba(0,0,0,0.97);
+            border: 1px solid var(--neon-cyan); border-radius: 8px;
+            padding: 5px 0; z-index: 5000; min-width: 220px;
+            display: none; backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0,255,255,0.2);
+        }
+        .context-item {
+            padding: 10px 20px; color: white; cursor: pointer;
+            font-family: 'VT323', monospace; font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .context-item:hover {
+            background: rgba(0,255,255,0.15); color: var(--neon-cyan);
+            padding-left: 25px;
+        }
+        .context-item.danger { color: var(--glitch-red); }
+        .context-item.danger:hover {
+            background: rgba(255,0,0,0.15); color: #ff4444;
+        }
+
+        /* ===== UNIVERSE 5: LOADING ===== */
+        #universe-5 { background: #000; }
+
+        .loading-container { text-align: center; width: min(90%, 500px); }
+        .loading-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--neon-cyan); margin-bottom: 30px;
+            animation: flicker 4s infinite;
+        }
+        .loading-bar-outer {
+            width: 100%; height: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px; overflow: hidden;
+            border: 1px solid rgba(0,255,255,0.3);
+            position: relative;
+        }
+        .loading-bar-inner {
+            width: 99%; height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-cyan));
+            background-size: 200% 100%;
+            border-radius: 15px; transition: width 1s;
+            animation: rainbow 2s linear infinite;
+        }
+        .loading-percent {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--neon-cyan); margin-top: 20px;
+            animation: rgbSplit 2s infinite;
+        }
+
+        .lore-scroll {
+            margin-top: 30px; height: 160px; overflow: hidden;
+            position: relative; width: 100%;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px; padding: 10px;
+            background: rgba(255,255,255,0.02);
+        }
+        .lore-content {
+            position: relative; width: 100%;
+        }
+        .lore-line {
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            color: rgba(255,255,255,0.3); padding: 4px 0;
+            text-align: center; animation: fadeIn 0.5s ease;
+        }
+        .lore-line.highlight {
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green);
+            font-weight: bold;
+        }
+
+        .code-input {
+            margin-top: 20px; padding: 12px 25px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgba(57,255,20,0.2);
+            border-radius: 8px; color: var(--neon-green);
+            font-family: 'VT323', monospace; font-size: 1.3rem;
+            text-align: center; outline: none;
+            width: min(80%, 300px);
+            transition: all 0.3s;
+        }
+        .code-input:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(57,255,20,0.3);
+        }
+
+        .wait-msg {
+            margin-top: 12px; color: rgba(255,255,255,0.15);
+            font-size: 0.9rem;
+        }
+
+        /* ===== UNIVERSE 6: ROAST ===== */
+        #universe-6 {
+            background: linear-gradient(180deg, #fafafa, #f0f0f0);
+        }
+
+        .clean-website { width: min(90%, 800px); text-align: center; }
+        .clean-nav {
+            display: flex; justify-content: center; gap: 15px;
+            padding: 15px; flex-wrap: wrap;
+        }
+        .clean-nav-item {
+            padding: 10px 20px; background: #333; color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            font-family: 'VT323', monospace; font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .clean-nav-item:hover {
+            background: #555; transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .clean-hero { padding: 30px 20px; }
+        .clean-hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #333; font-size: clamp(1.3rem, 4vw, 2.2rem);
+        }
+        .clean-hero p { color: #666; margin-top: 10px; font-size: 1.1rem; }
+
+        .click-zone {
+            position: absolute; cursor: pointer; z-index: 50;
+        }
+        .knock-hint {
+            position: absolute; bottom: 15px;
+            color: rgba(0,0,0,0.08); font-size: 0.65rem;
+        }
+        .knock-counter {
+            position: absolute; top: 60px; left: 50%;
+            transform: translateX(-50%);
+            font-family: 'VT323', monospace;
+            font-size: 1rem; color: rgba(0,0,0,0.15);
+        }
+
+        /* ===== UNIVERSE 7: FINAL BOSS ===== */
+        #universe-7 { background: #000; overflow: hidden; }
+
+        .chaos-layer {
+            position: absolute; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        .portal {
+            width: 140px; height: 140px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,255,0.8), rgba(255,0,255,0.6), rgba(0,0,0,0.8));
+            position: absolute; top: 50%; left: 50%;
+            animation: portalSpin 3s linear infinite;
+            cursor: pointer; z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem; color: white; text-align: center;
+            text-shadow: 0 0 10px white;
+        }
+
+        .hover-progress {
+            position: absolute; top: calc(50% + 100px); left: 50%;
+            transform: translateX(-50%);
+            width: 150px; height: 8px; background: rgba(255,255,255,0.1);
+            border-radius: 4px; overflow: hidden; z-index: 101;
+            display: none;
+        }
+        .hover-progress-bar {
+            width: 0%; height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            border-radius: 4px; transition: width 0.1s;
+        }
+
+        .final-popup {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.97);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 20px; padding: 30px 40px;
+            z-index: 200; text-align: center;
+            animation: popIn 0.5s ease;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0,255,255,0.2);
+        }
+        .final-popup h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan); margin-bottom: 20px;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+        }
+        .final-btn {
+            padding: 12px 30px; margin: 10px;
+            border: 2px solid; background: transparent;
+            border-radius: 8px; cursor: pointer;
+            font-family: 'Orbitron', sans-serif; font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .final-btn:hover { transform: scale(1.1); }
+        .final-btn.yes { color: var(--neon-green); border-color: var(--neon-green); }
+        .final-btn.yes:hover { background: rgba(57,255,20,0.1); box-shadow: 0 0 20px rgba(57,255,20,0.3); }
+        .final-btn.no { color: var(--glitch-red); border-color: var(--glitch-red); }
+        .final-btn.no:hover { background: rgba(255,0,0,0.1); box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+
+        /* ===== VICTORY ===== */
+        #victory-screen { background: #000; }
+        .victory-container { text-align: center; animation: fadeIn 1s ease; max-width: 90%; }
+        .victory-title {
+            font-family: 'Nosifer', cursive;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: var(--neon-cyan);
+            animation: neonPulse 2s infinite;
+            margin-bottom: 20px;
+        }
+        .victory-messages p {
+            font-family: 'VT323', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: rgba(255,255,255,0.6); margin: 8px 0;
+        }
+        .victory-stats {
+            margin-top: 25px; padding: 20px;
+            border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 15px; background: rgba(0,255,255,0.03);
+            display: inline-block;
+        }
+        .stat-line {
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(0.45rem, 1.2vw, 0.6rem);
+            color: var(--neon-pink); margin: 6px 0;
+            text-align: left;
+        }
+        .share-btn {
+            margin-top: 25px; padding: 15px 40px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            border: none; border-radius: 12px; color: white;
+            font-family: 'Orbitron', sans-serif; font-size: 1rem;
+            cursor: pointer; animation: breathe 3s ease infinite;
+            transition: transform 0.3s;
+        }
+        .share-btn:hover { transform: scale(1.08); }
+        .play-again-btn {
+            margin-top: 12px; padding: 10px 30px;
+            background: transparent; border: 1px solid var(--neon-green);
+            border-radius: 10px; color: var(--neon-green);
+            font-family: 'VT323', monospace; font-size: 1rem;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .play-again-btn:hover {
+            background: rgba(57,255,20,0.1);
+            box-shadow: 0 0 15px rgba(57,255,20,0.3);
+        }
+
+        /* ===== FULLSCREEN JUMPSCARE ===== */
+        .jumpscare {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10000; display: none;
+            align-items: center; justify-content: center;
+            background: #000;
+        }
+        .jumpscare.active { display: flex; }
+        .jumpscare-text {
+            font-family: 'Nosifer', cursive;
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: var(--glitch-red);
+            animation: heavyGlitch 0.2s infinite, flicker 0.5s infinite;
+            text-shadow: 0 0 50px red, 0 0 100px red;
+        }
+
+        /* ===== FAKE BSOD ===== */
+        .bsod {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10000; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            background: #0078D7; padding: 40px;
+        }
+        .bsod.active { display: flex; }
+        .bsod-face {
+            font-size: clamp(4rem, 12vw, 8rem); margin-bottom: 20px;
+        }
+        .bsod h2 {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: white; text-align: center; max-width: 600px;
+        }
+        .bsod p {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            color: white; text-align: center; max-width: 600px;
+            margin-top: 15px; opacity: 0.8;
+        }
+        .bsod .bsod-percent {
+            margin-top: 30px; font-family: 'Segoe UI', sans-serif;
+            font-size: 1.5rem; color: white;
+        }
+
+        /* ===== FAKE NOTIFICATION ===== */
+        .fake-notification {
+            position: fixed; top: 20px; right: 20px;
+            background: #2d2d2d; border-radius: 12px;
+            padding: 12px 20px; z-index: 5000;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            animation: slideDown 0.5s ease;
+            max-width: 300px; cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .fake-notification .notif-icon { font-size: 1.5rem; }
+        .fake-notification .notif-text {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.8rem; color: white;
+        }
+        .fake-notification .notif-app {
+            font-size: 0.65rem; color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== FLOATING DAMAGE NUMBERS ===== */
+        .damage-number {
+            position: fixed; pointer-events: none; z-index: 4000;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem; font-weight: bold;
+            animation: floatUp 1s ease forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .game-hud { flex-wrap: wrap; gap: 3px; }
+            .hud-roast { max-width: 100%; order: 3; }
+            .fake-popup { min-width: 150px; max-width: 220px; }
+            .popup-content { font-size: 10px; padding: 8px; }
+            .roast-bubble { max-width: 250px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- OVERLAYS -->
+    <div class="scanline-overlay"></div>
+    <div class="static-overlay" id="staticOverlay"></div>
+    <div class="vignette"></div>
+
+    <!-- MATRIX RAIN -->
+    <div class="matrix-container" id="matrixContainer"></div>
+
+    <!-- CREEPY EYES -->
+    <div class="creepy-eye" id="eye1" style="top:10%;left:5%;">👁️</div>
+    <div class="creepy-eye" id="eye2" style="top:15%;right:8%;">👁️</div>
+    <div class="creepy-eye" id="eye3" style="bottom:20%;left:10%;">👁️</div>
+    <div class="creepy-eye" id="eye4" style="bottom:10%;right:5%;">👁️</div>
+
+    <!-- JUMPSCARE -->
+    <div class="jumpscare" id="jumpscare">
+        <div class="jumpscare-text" id="jumpscareText">ERROR</div>
+    </div>
+
+    <!-- FAKE BSOD -->
+    <div class="bsod" id="bsod">
+        <div class="bsod-face">:(</div>
+        <h2>Your reality ran into a problem and needs to restart.</h2>
+        <p>We're just collecting some error info, and then we'll restart your universe for you.</p>
+        <div class="bsod-percent" id="bsodPercent">0% complete</div>
+    </div>
+
+    <!-- CONTEXT MENU -->
+    <div class="custom-context-menu" id="contextMenu">
+        <div class="context-item" onclick="contextAction('inspect')">🔍 Inspect Element</div>
+        <div class="context-item" onclick="contextAction('viewSource')">📄 View Source Code</div>
+        <div class="context-item" onclick="contextAction('delete')">🗑️ Delete Element</div>
+        <div class="context-item danger" onclick="contextAction('hack')">💀 Hack The Matrix</div>
+        <div class="context-item danger" onclick="contextAction('destroy')">☠️ Destroy Everything</div>
+    </div>
+
+    <!-- HUD -->
+    <div class="game-hud" id="gameHud">
+        <div class="hud-universe" id="hudUniverse">Universe 1/7</div>
+        <div class="hud-roast" id="hudRoast"></div>
+        <div class="hud-timer" id="hudTimer">00:00</div>
+        <div class="hud-attempts" id="hudAttempts">☠️ 0</div>
+    </div>
+
+    <!-- ===== INTRO SCREEN ===== -->
+    <div class="screen active" id="intro-screen">
+        <div class="particle-bg" id="particleBg"></div>
+        <div class="intro-wrapper">
+            <div class="intro-title">ESCAPE THE<br>WORST WEBSITE</div>
+            <div class="intro-subtitle">IN THE MULTIVERSE</div>
+            <div class="suspicious-link" id="suspiciousLink">
+                👉 Click here to see something cool 👈
+            </div>
+        </div>
+        <div class="warning-text">
+            ⚠️ WARNING: By clicking, you agree to be trapped in the worst website ever created.
+            No refunds. No complaints. No escape. (maybe) Side effects include: confusion, rage, and existential crisis.
+        </div>
+    </div>
+
+    <!-- ===== SCARY TRANSITION ===== -->
+    <div class="screen" id="scary-transition">
+        <div class="scary-text" id="scaryText">YOU SHOULDN'T HAVE CLICKED THAT</div>
+        <div class="scary-subtext" id="scarySubtext"></div>
+        <div class="typing-text" id="typingText"></div>
+    </div>
+
+    <!-- ===== UNIVERSE TRANSITION ===== -->
+    <div class="screen" id="transition-screen">
+        <div class="transition-content">
+            <div class="transition-text" id="transitionText">ENTERING...</div>
+            <div class="transition-universe" id="transitionUniverse"></div>
+            <div class="transition-warning" id="transitionWarning"></div>
+        </div>
+    </div>
+
+    <!-- ===== UNIVERSE 1 ===== -->
+    <div class="screen" id="universe-1">
+        <div class="u1-chaos-bg"></div>
+        <div class="visitor-counter">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1">
+            You are visitor #<span id="visitorNum">9,999,999</span>
+        </div>
+        <div class="under-construction">🚧 Under Construction Since 1997 🚧</div>
+        <div id="popupOverlay"></div>
+        <div class="marquee-banner">
+            <span class="marquee-text">
+                🎉 CONGRATULATIONS!!! YOU ARE THE 1,000,000th VISITOR!!! CLICK HERE TO CLAIM YOUR PRIZE!!! 🎉
+                ⚠️ YOUR COMPUTER HAS 47 VIRUSES!!! DOWNLOAD OUR ANTIVIRUS NOW!!! ⚠️
+                🔥 HOT SINGLES IN YOUR PARALLEL UNIVERSE!!! 🔥
+            </span>
+        </div>
+        <div class="hidden-exit-1" id="hiddenExit1">🚪 Real Exit (probably not a scam)</div>
+    </div>
+
+    <!-- ===== UNIVERSE 2 ===== -->
+    <div class="screen" id="universe-2">
+        <div id="spaceBg" style="position:absolute;width:100%;height:100%;"></div>
+        <div class="exit-door" id="exitDoor2">🚪</div>
+        <div class="stack-zone" id="stackZone"></div>
+        <div class="stack-label" id="stackLabel">⬇️ Drop blocks here ⬇️</div>
+        <div id="floatingElements"></div>
+    </div>
+
+    <!-- ===== UNIVERSE 3 ===== -->
+    <div class="screen" id="universe-3">
+        <div class="u3-counter" id="u3Counter">Presses: 0</div>
+        <button class="the-one-button" id="theOneButton">EXIT</button>
+        <div id="fakeButtonContainer"></div>
+        <div id="clueContainer"></div>
+        <div class="secret-pixel" id="secretPixel" style="bottom:12px;right:12px;display:none;"></div>
+    </div>
+
+    <!-- ===== UNIVERSE 4 ===== -->
+    <div class="screen" id="universe-4">
+        <div class="evil-form-container" id="evilForm">
+            <div class="form-title">📋 Complete This Form To Exit</div>
+            <div class="form-group">
+                <label class="form-label">Your Name:</label>
+                <input type="text" class="form-input" id="nameInput" placeholder="Enter your name..." autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Your Age:</label>
+                <input type="number" class="form-input" id="ageInput" placeholder="Enter your age..." autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label" id="colorLabel">Favorite Color:</label>
+                <select class="form-select" id="colorSelect">
+                    <option value="">Select...</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password:</label>
+                <input type="password" class="form-input" id="passwordInput" placeholder="Create password..." autocomplete="off">
+                <div class="password-req" id="passReq">Must contain at least 1 uppercase letter</div>
+            </div>
+            <button class="submit-btn" id="submitBtn">SUBMIT</button>
+            <div class="form-error" id="formError"></div>
+            <div class="form-hint" id="formHint">Hint: Maybe this form can't be completed normally...</div>
+        </div>
+        <div class="delete-hint">psst... try right-clicking the submit button...</div>
+    </div>
+
+    <!-- ===== UNIVERSE 5 ===== -->
+    <div class="screen" id="universe-5">
+        <div class="loading-container">
+            <div class="loading-title">Loading Reality...</div>
+            <div class="loading-bar-outer">
+                <div class="loading-bar-inner" id="loadingBar"></div>
+            </div>
+            <div class="loading-percent" id="loadingPercent">99%</div>
+            <div class="lore-scroll" id="loreScroll">
+                <div class="lore-content" id="loreContent"></div>
+            </div>
+            <input type="text" class="code-input" id="codeInput" placeholder="Type the secret code..." autocomplete="off">
+            <div class="wait-msg" id="waitMsg">The answer is hidden in the scrolling text above...</div>
+        </div>
+    </div>
+
+    <!-- ===== UNIVERSE 6 ===== -->
+    <div class="screen" id="universe-6">
+        <div class="clean-website">
+            <div class="clean-nav" id="cleanNav">
+                <button class="clean-nav-item" data-id="home">Home</button>
+                <button class="clean-nav-item" data-id="about">About</button>
+                <button class="clean-nav-item" data-id="contact">Contact</button>
+                <button class="clean-nav-item" data-id="exit">Exit</button>
+            </div>
+            <div class="clean-hero">
+                <h1 id="cleanTitle">Welcome to a Normal Website</h1>
+                <p id="cleanSubtitle">Everything here works perfectly. Trust us.</p>
+            </div>
+            <div class="clean-nav">
+                <button class="clean-nav-item" data-id="click">Click Me</button>
+                <button class="clean-nav-item" data-id="here">Or Here</button>
+                <button class="clean-nav-item" data-id="maybe">Maybe This?</button>
+            </div>
+        </div>
+        <div class="knock-counter" id="knockCounter"></div>
+        <div class="click-zone" id="zoneTL" style="top:0;left:0;width:33%;height:33%;"></div>
+        <div class="click-zone" id="zoneBR" style="bottom:0;right:0;width:33%;height:33%;"></div>
+        <div class="click-zone" id="zoneC" style="top:33%;left:33%;width:34%;height:34%;"></div>
+        <div class="knock-hint">try clicking: top-left → bottom-right → center × 3 (like a secret knock)</div>
+    </div>
+
+    <!-- ===== UNIVERSE 7 ===== -->
+    <div class="screen" id="universe-7">
+        <div class="chaos-layer" id="chaosLayer"></div>
+        <div class="portal" id="finalPortal">WALK<br>THROUGH<br>ME</div>
+        <div class="hover-progress" id="hoverProgress">
+            <div class="hover-progress-bar" id="hoverProgressBar"></div>
+        </div>
+    </div>
+
+    <!-- ===== VICTORY ===== -->
+    <div class="screen" id="victory-screen">
+        <div class="victory-container">
+            <div class="victory-title">YOU ESCAPED</div>
+            <div class="victory-messages" id="victoryMessages"></div>
+            <div class="victory-stats" id="victoryStats"></div>
+            <button class="share-btn" id="shareBtn">📤 Share Your Suffering</button>
+            <br>
+            <button class="play-again-btn" id="playAgainBtn">🔄 Play Again (why though?)</button>
+        </div>
+    </div>
+
+<script>
+// ===== GAME STATE =====
+const G = {
+    universe: 0, attempts: 0, completed: [], startTime: null,
+    achievements: [], visits: +(localStorage.getItem('_wv') || 0),
+    btnPresses: 0, roastIdx: 0, knockSeq: [], loreIdx: 0,
+    formAttempts: 0, popupsClosed: 0, totalPopups: 0,
+    stackCount: 0, u7Phase: 0, u7Clicked: false, timerInterval: null,
+    cursorTrails: [], damageTotal: 0,
+};
+G.visits++;
+localStorage.setItem('_wv', G.visits);
+
+// ===== AUDIO ENGINE =====
+let actx;
+function initAudio() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+function sfx(type) {
+    initAudio();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    const t = actx.currentTime;
+    const sounds = {
+        error: () => { o.frequency.setValueAtTime(250,t); o.frequency.linearRampToValueAtTime(80,t+0.3); g.gain.setValueAtTime(0.15,t); g.gain.linearRampToValueAtTime(0,t+0.3); o.start(); o.stop(t+0.3); },
+        click: () => { o.type='square'; o.frequency.setValueAtTime(1000,t); g.gain.setValueAtTime(0.06,t); g.gain.linearRampToValueAtTime(0,t+0.04); o.start(); o.stop(t+0.04); },
+        popup: () => { o.type='square'; o.frequency.setValueAtTime(400,t); o.frequency.setValueAtTime(700,t+0.03); g.gain.setValueAtTime(0.07,t); g.gain.linearRampToValueAtTime(0,t+0.08); o.start(); o.stop(t+0.08); },
+        success: () => { [523,659,784,1047].forEach((f,i) => { const oo=actx.createOscillator(),gg=actx.createGain(); oo.connect(gg);gg.connect(actx.destination); oo.frequency.setValueAtTime(f,t+i*0.12); gg.gain.setValueAtTime(0.12,t+i*0.12); gg.gain.linearRampToValueAtTime(0,t+i*0.12+0.15); oo.start(t+i*0.12); oo.stop(t+i*0.12+0.15); }); return; },
+        glitch: () => { o.type='sawtooth'; o.frequency.setValueAtTime(80,t); o.frequency.exponentialRampToValueAtTime(3000,t+0.08); o.frequency.exponentialRampToValueAtTime(40,t+0.15); g.gain.setValueAtTime(0.12,t); g.gain.linearRampToValueAtTime(0,t+0.15); o.start(); o.stop(t+0.15); },
+        knock: () => { o.type='triangle'; o.frequency.setValueAtTime(120,t); g.gain.setValueAtTime(0.2,t); g.gain.linearRampToValueAtTime(0,t+0.08); o.start(); o.stop(t+0.08); },
+        scary: () => { o.type='sawtooth'; o.frequency.setValueAtTime(50,t); o.frequency.linearRampToValueAtTime(200,t+0.5); g.gain.setValueAtTime(0.2,t); g.gain.linearRampToValueAtTime(0,t+1); o.start(); o.stop(t+1); },
+        victory: () => { [523,587,659,784,880,1047,1319].forEach((f,i) => { const oo=actx.createOscillator(),gg=actx.createGain(); oo.connect(gg);gg.connect(actx.destination); oo.frequency.setValueAtTime(f,t+i*0.13); gg.gain.setValueAtTime(0.1,t+i*0.13); gg.gain.linearRampToValueAtTime(0,t+i*0.13+0.18); oo.start(t+i*0.13); oo.stop(t+i*0.13+0.18); }); return; },
+        alarm: () => { o.type='square'; o.frequency.setValueAtTime(800,t); o.frequency.setValueAtTime(600,t+0.15); o.frequency.setValueAtTime(800,t+0.3); g.gain.setValueAtTime(0.1,t); g.gain.linearRampToValueAtTime(0,t+0.5); o.start(); o.stop(t+0.5); },
+    };
+    (sounds[type] || sounds.click)();
+}
+
+// ===== ROAST DATABASE =====
+const roasts = {
+    general: [
+        "Interesting strategy. Bold. Wrong. But bold.","That's certainly a choice you just made.",
+        "Even the bugs in this code feel sorry for you.","Your mouse accuracy is... concerning.",
+        "Somewhere in a parallel universe, you already solved this.","That was almost impressive. Almost.",
+        "Are you speedrunning failure?","The multiverse is judging you right now.",
+        "Your clicks have a certain chaotic energy.","Have you tried being better at this?",
+        "The electrons carrying your clicks are embarrassed.","Fun fact: a goldfish would've solved this by now.",
+    ],
+    stuck: [
+        "Still here? Wow.","Have you tried turning your brain off and on again?",
+        "Bro.","We have all day. Unfortunately.",
+        "At this rate, the heat death of the universe comes first.",
+        "The website believes in you. (It's lying.)","You're special. Not in the good way.",
+    ],
+    button: [
+        "You pressed it. You actually pressed it.","And what did that accomplish? Nothing.",
+        "Press it again. I dare you.","The button didn't consent to that.",
+        "Bro you're STILL pressing this?","You have trust issues.","Touch grass. Immediately.",
+        "This is your life now. Pressing buttons in the void.","The button is tired of you.",
+        "At this point the button is filing a restraining order.",
+    ],
+    comeback: [
+        "You came back. Interesting life choices.","Oh. It's you again. The website groans.",
+        "Welcome back. Nothing has improved.","Persistence or insanity? History will decide.",
+    ],
+    nav: {
+        home: "Home? This IS home now. Forever.",
+        about: "About what? Your poor decisions?",
+        contact: "Contact who? The void doesn't have email.",
+        exit: "Exit? HAHAHAHA. That's the funniest thing you've done.",
+        click: "Really? That button? Bold choice for someone so lost.",
+        here: "Nope. Wrong. Again. Shocking.",
+        maybe: "Maybe? MAYBE?! Commit to something for once in your life.",
+    },
+};
+
+const hudRoasts = [
+    "","The walls are watching 👁️","Don't trust the buttons","You look lost. You ARE lost.",
+    "The void says hi","Reality.exe has stopped working","Almost there (lies)",
+];
+
+// ===== LORE =====
+const loreData = [
+    "Loading multiverse data...","Syncing parallel timelines...",
+    "The button was never real.","The cursor is a government spy.",
+    "In Universe 5, loading bars are sentient beings.","They are suffering.",
+    "Error 7742: Reality buffer overflow.","The first website was created in 1991.",
+    "This one should NOT have been created at all.",
+    "Consulting interdimensional DNS servers...",
+    "The exit code is hidden in these very words.",
+    "But which word? Pay attention.",
+    "Maybe it's a color. Maybe it's a feeling.",
+    "Maybe it's the word 'PARALLAX'.",
+    "Wait. That's classified. Forget you read that.",
+    "Loading bar at 99%. It always has been. It always will be.",
+    "Unless you speak the truth. Type the code. Free yourself.",
+    "Or don't. Stay here forever. We have snacks. (We don't.)",
+];
+
+// ===== POPUP DATA =====
+const popupMsgs = [
+    {t:"⚠️ System Alert",c:"Your computer has 47 viruses!<br>Click OK to do absolutely nothing about it.",b:["OK","Also OK"]},
+    {t:"🎉 CONGRATULATIONS!!!",c:"YOU WON A FREE iPHONE 47!!!<br>(in a parallel universe where this is real)",b:["CLAIM NOW","CLAIM LATER (still now)"]},
+    {t:"⚠️ Warning",c:"Your browser is out of date.<br>Your life might be too.",b:["Update","Ignore (like your problems)"]},
+    {t:"📋 Survey",c:"Rate your experience:<br>⭐ Terrible<br>⭐ Awful<br>⭐ Why am I here",b:["Submit","I refuse to rate pain"]},
+    {t:"🍪 Cookie Notice",c:"This website uses cookies,<br>regret, and poor life choices.",b:["Accept All Cookies","Accept Even More Cookies"]},
+    {t:"❌ Error",c:"Something went wrong.<br>Everything went wrong.<br>YOU went wrong.",b:["OK :("]},
+    {t:"📧 Newsletter",c:"Subscribe to receive<br>existential dread every 3 minutes!",b:["Subscribe","SUBSCRIBE HARDER"]},
+    {t:"🤔 Question",c:"Are you sure you want to close this?<br>Are you sure about ANYTHING?",b:["YES","YES (but sadder)"]},
+    {t:"🔒 Security",c:"We detected unusual activity.<br>Mostly you. You're unusual.",b:["Verify I'm Not A Bot","I Might Be A Bot"]},
+    {t:"📞 Call",c:"Your extended car warranty<br>from a parallel universe<br>is about to expire!",b:["Renew","Let It Die"]},
+];
+
+// ===== ACHIEVEMENTS =====
+const achData = {
+    curious_idiot: {t:'Curious Idiot',d:'Survived the popup apocalypse'},
+    gravity_who: {t:'Gravity Who?',d:'Defied physics and won'},
+    button_maniac: {t:'Button Maniac',d:'Pressed the button 10+ times'},
+    form_destroyer: {t:'Form Destroyer',d:'Deleted the unkillable form'},
+    lore_nerd: {t:'Lore Nerd',d:'Decoded the ancient loading lore'},
+    four_percent: {t:'4% Respected',d:'Made the website actually laugh'},
+    actually_free: {t:'Actually Free',d:'Walked through the portal'},
+    relapsed: {t:'Relapsed',d:'Came back after escaping'},
+    persistent: {t:'Persistent AF',d:'Failed 25+ times and kept going'},
+    speedrunner: {t:'Speedrunner',d:'Escaped in under 5 minutes'},
+    scared: {t:'Easily Scared',d:'Survived the jumpscare'},
+};
+
+// ===== UTILITY FUNCTIONS =====
+const $ = id => document.getElementById(id);
+const rand = (min,max) => Math.floor(Math.random()*(max-min+1))+min;
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $(id).classList.add('active');
+}
+
+function showHud() { $('gameHud').style.display = 'flex'; updateHud(); }
+function hideHud() { $('gameHud').style.display = 'none'; }
+
+function updateHud() {
+    $('hudUniverse').textContent = `🌌 Universe ${G.universe}/7`;
+    $('hudAttempts').textContent = `☠️ ${G.attempts}`;
+    $('hudRoast').textContent = hudRoasts[G.universe] || '';
+}
+
+function startTimer() {
+    if (G.timerInterval) clearInterval(G.timerInterval);
+    G.timerInterval = setInterval(() => {
+        if (!G.startTime) return;
+        const s = Math.floor((Date.now() - G.startTime) / 1000);
+        const m = Math.floor(s / 60);
+        $('hudTimer').textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    }, 1000);
+}
+
+function showRoast(text, x, y) {
+    const b = document.createElement('div');
+    b.className = 'roast-bubble';
+    b.textContent = text;
+    b.style.left = Math.min(Math.max(x, 20), window.innerWidth - 370) + 'px';
+    b.style.top = Math.min(Math.max(y, 70), window.innerHeight - 100) + 'px';
+    document.body.appendChild(b);
+    setTimeout(() => { b.style.opacity = '0'; b.style.transition = 'opacity 0.5s'; }, 2000);
+    setTimeout(() => b.remove(), 2500);
+}
+
+function showDamage(x, y, text, color) {
+    const d = document.createElement('div');
+    d.className = 'damage-number';
+    d.textContent = text;
+    d.style.left = x + 'px';
+    d.style.top = y + 'px';
+    d.style.color = color || '#ff4444';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1000);
+}
+
+function showAch(key) {
+    if (G.achievements.includes(key)) return;
+    G.achievements.push(key);
+    const a = achData[key]; if (!a) return;
+    sfx('success');
+    const p = document.createElement('div');
+    p.className = 'achievement-popup';
+    p.innerHTML = `<div class="trophy">🏆</div><div class="ach-title">${a.t}</div><div class="ach-desc">${a.d}</div>`;
+    document.body.appendChild(p);
+    setTimeout(() => { p.style.opacity='0'; p.style.transition='opacity 0.5s'; }, 3500);
+    setTimeout(() => p.remove(), 4000);
+}
+
+function showNotification(icon, app, text) {
+    const n = document.createElement('div');
+    n.className = 'fake-notification';
+    n.innerHTML = `<span class="notif-icon">${icon}</span><div><div class="notif-app">${app}</div><div class="notif-text">${text}</div></div>`;
+    document.body.appendChild(n);
+    n.onclick = () => { sfx('error'); showRoast("That notification was fake. Like your hope.", n.offsetLeft, n.offsetTop + 60); n.remove(); };
+    setTimeout(() => { n.style.opacity='0'; n.style.transition='opacity 0.5s'; }, 4000);
+    setTimeout(() => n.remove(), 4500);
+}
+
+function staticFlash(duration) {
+    const s = $('staticOverlay');
+    s.style.opacity = '0.3';
+    setTimeout(() => s.style.opacity = '0', duration || 200);
+}
+
+function screenShake(intensity) {
+    const dur = intensity === 'heavy' ? 0.8 : 0.4;
+    const anim = intensity === 'heavy' ? 'violentShake' : 'shake';
+    document.body.style.animation = `${anim} ${dur}s ease`;
+    setTimeout(() => document.body.style.animation = '', dur * 1000);
+}
+
+function screenGlitch() {
+    document.body.style.animation = 'heavyGlitch 0.3s ease';
+    staticFlash(300);
+    setTimeout(() => document.body.style.animation = '', 300);
+}
+
+function showJumpscare(text, duration) {
+    const j = $('jumpscare');
+    $('jumpscareText').textContent = text;
+    j.classList.add('active');
+    sfx('scary');
+    screenShake('heavy');
+    staticFlash(500);
+    setTimeout(() => { j.classList.remove('active'); showAch('scared'); }, duration || 1500);
+}
+
+function showBSOD(callback) {
+    $('bsod').classList.add('active');
+    sfx('alarm');
+    let pct = 0;
+    const iv = setInterval(() => {
+        pct += rand(5, 15);
+        if (pct > 100) pct = 100;
+        $('bsodPercent').textContent = pct + '% complete';
+        if (pct >= 100) {
+            clearInterval(iv);
+            setTimeout(() => { $('bsod').classList.remove('active'); if (callback) callback(); }, 800);
+        }
+    }, 300);
+}
+
+function showMatrix(show) {
+    const mc = $('matrixContainer');
+    mc.style.display = show ? 'block' : 'none';
+    if (show) {
+        mc.innerHTML = '';
+        for (let i = 0; i < 50; i++) {
+            const c = document.createElement('div');
+            c.className = 'matrix-char';
+            c.textContent = String.fromCharCode(rand(0x30A0, 0x30FF));
+            c.style.left = rand(0, 100) + '%';
+            c.style.animationDuration = rand(2, 6) + 's';
+            c.style.animationDelay = Math.random() * 3 + 's';
+            c.style.fontSize = rand(12, 22) + 'px';
+            mc.appendChild(c);
+        }
+    }
+}
+
+function showEyes(show) {
+    document.querySelectorAll('.creepy-eye').forEach(e => {
+        e.style.opacity = show ? '0.6' : '0';
+    });
+}
+
+// ===== CURSOR TRAIL =====
+document.addEventListener('mousemove', e => {
+    if (G.universe < 1) return;
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.left = e.clientX + 'px';
+    trail.style.top = e.clientY + 'px';
+    const colors = ['#ff00ff','#00ffff','#39ff14','#ff0040'];
+    trail.style.background = pick(colors);
+    trail.style.boxShadow = `0 0 6px ${trail.style.background}`;
+    document.body.appendChild(trail);
+    setTimeout(() => { trail.style.opacity = '0'; }, 100);
+    setTimeout(() => trail.remove(), 600);
+});
+
+// ===== INTRO PARTICLES =====
+(function() {
+    const bg = $('particleBg');
+    for (let i = 0; i < 60; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random()*100 + '%';
+        p.style.top = Math.random()*100 + '%';
+        p.style.animationDelay = Math.random()*6 + 's';
+        p.style.animationDuration = (4 + Math.random()*4) + 's';
+        p.style.width = p.style.height = rand(1,4) + 'px';
+        p.style.background = pick(['#ff00ff','#00ffff','#39ff14','#ffffff']);
+        p.style.opacity = (0.2 + Math.random()*0.5);
+        bg.appendChild(p);
+    }
+})();
+
+// ===== RETURNING PLAYER =====
+if (G.visits > 1) {
+    document.querySelector('.intro-subtitle').textContent = `IN THE MULTIVERSE (Visit #${G.visits})`;
+}
+if (G.visits > 3) {
+    document.querySelector('.warning-text').textContent =
+        `Visit #${G.visits}. You keep coming back. Are you okay? Like genuinely. Do you need help? This is a website, not therapy.`;
+}
+if (localStorage.getItem('_we') === '1') {
+    setTimeout(() => showAch('relapsed'), 2000);
+}
+
+// ===== GAME START =====
+$('suspiciousLink').onclick = startGame;
+
+function startGame() {
+    sfx('glitch');
+    G.startTime = Date.now();
+    screenGlitch();
+
+    // Change page title to something scary
+    document.title = "⚠️ WARNING: YOU ARE TRAPPED ⚠️";
+    setInterval(() => {
+        const titles = [
+            "⚠️ YOU SHOULDN'T HAVE CLICKED THAT",
+            "💀 THERE IS NO ESCAPE",
+            "👁️ WE SEE YOU",
+            "🔴 REALITY.EXE HAS STOPPED",
+            "❌ CLOSE THIS TAB (you can't)",
+            "🌌 UNIVERSE " + G.universe + "/7",
+        ];
+        document.title = pick(titles);
+    }, 3000);
+
+    setTimeout(() => scaryIntro(), 500);
+}
+
+function scaryIntro() {
+    showScreen('scary-transition');
+    sfx('scary');
+    showEyes(true);
+    showMatrix(true);
+    staticFlash(1000);
+
+    const scaryTexts = [
+        "YOU SHOULDN'T HAVE CLICKED THAT",
+        "THERE IS NO GOING BACK",
+        "WELCOME TO YOUR NIGHTMARE",
+    ];
+
+    let idx = 0;
+    const scaryInterval = setInterval(() => {
+        idx++;
+        if (idx < scaryTexts.length) {
+            $('scaryText').textContent = scaryTexts[idx];
+            screenShake('heavy');
+            sfx('glitch');
+            staticFlash(300);
+        }
+    }, 1200);
+
+    setTimeout(() => {
+        $('scarySubtext').textContent = "You are now trapped inside The Worst Website in the Multiverse.";
+    }, 2500);
+
+    // Typing effect
+    setTimeout(() => {
+        const typingEl = $('typingText');
+        const msg = "To escape, survive all 7 universes. Good luck. You'll need it.";
+        let ci = 0;
+        const typeInterval = setInterval(() => {
+            typingEl.textContent = msg.substring(0, ci);
+            ci++;
+            if (ci > msg.length) {
+                clearInterval(typeInterval);
+                typingEl.style.animation = 'cursorBlink 0.7s infinite';
+            }
+        }, 40);
+    }, 3500);
+
+    // Fake notification scare
+    setTimeout(() => {
+        showNotification('⚠️', 'System', 'Unknown process detected. Your cursor is being tracked.');
+    }, 4000);
+
+    // Transition to game
+    setTimeout(() => {
+        clearInterval(scaryInterval);
+        showEyes(false);
+        showMatrix(false);
+
+        if (G.visits <= 1) {
+            showBSOD(() => {
+                showJumpscare('YOU ARE TRAPPED', 1200);
+                setTimeout(() => transitionTo(1), 1500);
+            });
+        } else {
+            showRoast(pick(roasts.comeback), window.innerWidth/2-100, window.innerHeight/2);
+            setTimeout(() => transitionTo(1), 1500);
+        }
+    }, 6500);
+}
+
+// ===== TRANSITIONS =====
+const uniNames = ['','The Classic Disaster','Zero Gravity Browser','One Button Universe',
+    'The Parallel Form','The Conspiracy Loading Screen','The Roast Universe','The Final Boss'];
+const uniWarnings = ['','⚠️ Popups incoming. Many popups.','⚠️ Gravity not included.',
+    '⚠️ Only one button. That\'s the whole thing.','⚠️ This form hates you personally.',
+    '⚠️ The loading bar has feelings.','⚠️ The website is self-aware. And mean.',
+    '⚠️ Everything. All at once. Good luck.'];
+
+function transitionTo(num) {
+    G.universe = num;
+    showScreen('transition-screen');
+    $('transitionText').textContent = 'ENTERING...';
+    $('transitionUniverse').textContent = `Universe ${num}: ${uniNames[num]}`;
+    $('transitionWarning').textContent = uniWarnings[num];
+    sfx('glitch');
+    screenGlitch();
+
+    // Random scare during transition
+    if (Math.random() > 0.6 && num > 1) {
+        setTimeout(() => {
+            staticFlash(500);
+            showEyes(true);
+            setTimeout(() => showEyes(false), 1000);
+        }, 800);
+    }
+
+    setTimeout(() => {
+        showScreen('universe-' + num);
+        showHud();
+        startTimer();
+        initUniverse(num);
+        document.body.className = num >= 5 ? 'cursor-eye' : (num >= 3 ? 'cursor-fire' : 'cursor-chaos');
+    }, 2500);
+}
+
+function completeUniverse(num) {
+    sfx('success');
+    G.completed.push(num);
+    const msgs = ['','Survived. Barely.','Gravity: 0, You: 1','The pixel was right there.',
+        'Form: DESTROYED.','The lore has spoken.','I respect you. Maybe 4%.','The final escape.'];
+    showRoast(msgs[num], window.innerWidth/2-100, window.innerHeight/2-50);
+    showDamage(window.innerWidth/2, window.innerHeight/2-80, '+1 UNIVERSE', '#39ff14');
+
+    // Screen melt effect
+    const currentScreen = $('universe-'+num);
+    currentScreen.style.animation = 'melt 1s ease forwards';
+
+    setTimeout(() => {
+        currentScreen.style.animation = '';
+        if (num < 7) {
+            // Random scare between levels
+            if (num === 3) {
+                showJumpscare('HALFWAY THERE', 800);
+                setTimeout(() => transitionTo(num+1), 1200);
+            } else if (num === 5) {
+                showBSOD(() => transitionTo(num+1));
+            } else {
+                transitionTo(num+1);
+            }
+        } else {
+            showVictory();
+        }
+    }, 1200);
+}
+
+function initUniverse(n) {
+    switch(n) { case 1:initU1();break; case 2:initU2();break; case 3:initU3();break;
+        case 4:initU4();break; case 5:initU5();break; case 6:initU6();break; case 7:initU7();break; }
+}
+
+// ===== UNIVERSE 1 =====
+function initU1() {
+    const overlay = $('popupOverlay');
+    overlay.innerHTML = '';
+    G.popupsClosed = 0;
+    G.totalPopups = 0;
+    $('hiddenExit1').style.display = 'none';
+    $('visitorNum').textContent = (G.visits * 1337 + 9999999).toLocaleString();
+
+    // Spawn ads
+    const ads = [
+        {style:'style1',html:'🔥 HOT SINGLES IN<br>YOUR MULTIVERSE 🔥',t:'80px',r:'10px'},
+        {style:'style2',html:'💊 LOSE WEIGHT WITH<br>THIS ONE WEIRD TRICK<br>(it\'s called escaping) 💊',b:'80px',l:'10px'},
+    ];
+    ads.forEach(a => {
+        const el = document.createElement('div');
+        el.className = 'fake-ad ' + a.style;
+        el.innerHTML = a.html;
+        if (a.t) el.style.top = a.t; if (a.r) el.style.right = a.r;
+        if (a.b) el.style.bottom = a.b; if (a.l) el.style.left = a.l;
+        el.onclick = e => { sfx('error'); G.attempts++; updateHud();
+            showDamage(e.clientX, e.clientY, '-1 IQ', '#ff4444');
+            spawnPopup(overlay);
+        };
+        overlay.appendChild(el);
+    });
+
+    // Spawn initial popups with delays
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => spawnPopup(overlay), i * 500);
+    }
+
+    // Random popup spawner
+    const spawner = setInterval(() => {
+        if (!$('universe-1').classList.contains('active')) { clearInterval(spawner); return; }
+        if (G.totalPopups < 15 && Math.random() > 0.5) spawnPopup(overlay);
+    }, 4000);
+
+    // Random scares
+    setTimeout(() => showNotification('📧','Outlook','You have 999+ unread emails from the void'), 3000);
+    setTimeout(() => { if ($('universe-1').classList.contains('active')) showEyes(true); }, 5000);
+    setTimeout(() => showEyes(false), 8000);
+}
+
+function spawnPopup(container) {
+    const data = pick(popupMsgs);
+    const popup = document.createElement('div');
+    popup.className = 'fake-popup';
+    popup.style.top = rand(50, window.innerHeight - 220) + 'px';
+    popup.style.left = rand(5, window.innerWidth - 330) + 'px';
+    popup.style.zIndex = 10 + G.totalPopups;
+    const btns = data.b.map(b => `<button class="popup-btn">${b}</button>`).join('');
+    popup.innerHTML = `<div class="popup-titlebar"><span>${data.t}</span><div class="popup-close">✕</div></div>
+        <div class="popup-content"><p>${data.c}</p><div>${btns}</div></div>`;
+    container.appendChild(popup);
+    G.totalPopups++;
+    sfx('popup');
+    makeDraggable(popup);
+
+    popup.querySelector('.popup-close').onclick = e => {
+        e.stopPropagation(); sfx('click');
+        G.popupsClosed++; G.attempts++; updateHud();
+        showDamage(e.clientX, e.clientY, 'CLOSED!', '#39ff14');
+        popup.style.animation = 'melt 0.4s ease forwards';
+        setTimeout(() => popup.remove(), 400);
+
+        if (G.popupsClosed >= 5) {
+            const exit = $('hiddenExit1');
+            exit.style.display = 'block';
+            exit.style.bottom = '100px';
+            exit.style.left = '50%';
+            exit.style.transform = 'translateX(-50%)';
+            showAch('curious_idiot');
+            showRoast("Hidden exit revealed! Quick, click it!", window.innerWidth/2-120, window.innerHeight/2);
+        }
+    };
+
+    popup.querySelectorAll('.popup-btn').forEach(btn => {
+        btn.onclick = e => {
+            e.stopPropagation(); sfx('error'); G.attempts++; updateHud();
+            screenShake();
+            showRoast(pick(roasts.general), e.clientX, e.clientY - 60);
+            showDamage(e.clientX, e.clientY, '-1 SANITY', '#ff4444');
+            if (Math.random() > 0.4) spawnPopup(container);
+        };
+    });
+}
+
+$('hiddenExit1').onclick = () => completeUniverse(1);
+
+function makeDraggable(el) {
+    let dragging = false, sx, sy, ox, oy;
+    const bar = el.querySelector('.popup-titlebar');
+    if (!bar) return;
+    bar.onmousedown = e => { dragging=true; sx=e.clientX; sy=e.clientY; ox=el.offsetLeft; oy=el.offsetTop; el.style.zIndex=100; };
+    document.addEventListener('mousemove', e => { if (!dragging) return; el.style.left=(ox+e.clientX-sx)+'px'; el.style.top=(oy+e.clientY-sy)+'px'; });
+    document.addEventListener('mouseup', () => { dragging=false; });
+}
+
+// ===== UNIVERSE 2 =====
+function initU2() {
+    G.stackCount = 0;
+    const spaceBg = $('spaceBg');
+    const floats = $('floatingElements');
+    spaceBg.innerHTML = ''; floats.innerHTML = '';
+
+    // Stars
+    for (let i = 0; i < 120; i++) {
+        const s = document.createElement('div');
+        s.className = 'star' + (Math.random()>0.7?' twinkle':'');
+        s.style.left = Math.random()*100+'%';
+        s.style.top = Math.random()*100+'%';
+        const size = rand(1,3);
+        s.style.width = s.style.height = size+'px';
+        s.style.animationDelay = Math.random()*3+'s';
+        spaceBg.appendChild(s);
+    }
+
+    // Nebulae
+    for (let i = 0; i < 3; i++) {
+        const n = document.createElement('div');
+        n.className = 'nebula';
+        n.style.width = n.style.height = rand(200,400)+'px';
+        n.style.left = rand(-50, 80)+'%';
+        n.style.top = rand(-20, 80)+'%';
+        n.style.background = pick(['#ff00ff','#00ffff','#8800ff','#ff4400']);
+        spaceBg.appendChild(n);
+    }
+
+    // Exit door at top
+    const door = $('exitDoor2');
+    door.style.top = '40px'; door.style.left = '50%';
+    door.style.transform = 'translateX(-50%)';
+    door.className = 'exit-door'; door.onclick = null;
+
+    // Cards
+    const texts = ['📦 Block #1<br>Drag me down!','🧱 Block #2<br>Stack me!',
+        '🎯 Block #3<br>I float!','🔲 Block #4<br>Build with me!','📐 Block #5<br>One more!'];
+    texts.forEach((t, i) => {
+        const card = document.createElement('div');
+        card.className = 'floating-card';
+        card.innerHTML = t;
+        card.style.left = rand(30, window.innerWidth-180)+'px';
+        card.style.top = rand(120, window.innerHeight-180)+'px';
+        card.style.animationDelay = (i*0.7)+'s';
+        card.dataset.idx = i;
+        floats.appendChild(card);
+        makeFloatable(card);
+    });
+
+    showRoast("Drag blocks to the bottom to build a tower! 🏗️", window.innerWidth/2-140, window.innerHeight/2);
+}
+
+function makeFloatable(el) {
+    let dragging = false, sx, sy, ox, oy;
+    const start = e => {
+        const pt = e.touches ? e.touches[0] : e;
+        dragging=true; sx=pt.clientX; sy=pt.clientY;
+        ox=el.offsetLeft; oy=el.offsetTop;
+        el.style.animation='none'; el.style.zIndex=50; el.style.cursor='grabbing';
+        el.style.transition='none';
+    };
+    const move = e => {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        el.style.left = (ox + pt.clientX - sx) + 'px';
+        el.style.top = (oy + pt.clientY - sy) + 'px';
+    };
+    const end = () => {
+        if (!dragging) return;
+        dragging = false; el.style.cursor = 'grab';
+        const r = el.getBoundingClientRect();
+        const nearBottom = r.bottom > window.innerHeight - 150;
+        const nearCenter = Math.abs(r.left + r.width/2 - window.innerWidth/2) < 120;
+        if (nearBottom && nearCenter) {
+            G.stackCount++; sfx('click');
+            el.className = 'floating-card stacked';
+            el.style.position = 'absolute';
+            el.style.bottom = ((G.stackCount-1)*55) + 'px';
+            el.style.top = 'auto';
+            el.style.left = '50%';
+            el.style.transform = 'translateX(-50%)';
+            el.style.zIndex = 5;
+            showDamage(window.innerWidth/2, window.innerHeight - G.stackCount*55, '+1 BLOCK', '#39ff14');
+
+            if (G.stackCount >= 4) {
+                setTimeout(() => {
+                    showAch('gravity_who');
+                    const door = $('exitDoor2');
+                    door.className = 'exit-door reachable';
+                    door.style.top = (window.innerHeight - G.stackCount*55 - 110) + 'px';
+                    door.onclick = () => completeUniverse(2);
+                    showRoast("🚪 The door is reachable! Click it!", window.innerWidth/2-100, 80);
+                }, 500);
+            }
+        }
+    };
+    el.addEventListener('mousedown', start);
+    el.addEventListener('touchstart', e => { e.preventDefault(); start(e); });
+    document.addEventListener('mousemove', move);
+    document.addEventListener('touchmove', move);
+    document.addEventListener('mouseup', end);
+    document.addEventListener('touchend', end);
+}
+
+// ===== UNIVERSE 3 =====
+function initU3() {
+    G.btnPresses = 0;
+    $('fakeButtonContainer').innerHTML = '';
+    $('clueContainer').innerHTML = '';
+    $('secretPixel').style.display = 'none';
+    const u3 = $('universe-3');
+    u3.style.background = '#fff'; u3.style.transform = '';
+    const btn = $('theOneButton');
+    btn.style.display = ''; btn.style.position = '';
+    btn.textContent = 'EXIT';
+    $('u3Counter').textContent = 'Presses: 0';
+    $('u3Counter').style.color = 'rgba(0,0,0,0.2)';
+}
+
+$('theOneButton').onclick = pressBtn;
+$('secretPixel').onclick = () => completeUniverse(3);
+
+function pressBtn() {
+    G.btnPresses++; G.attempts++; updateHud();
+    sfx('click');
+    const btn = $('theOneButton');
+    const u3 = $('universe-3');
+    $('u3Counter').textContent = 'Presses: ' + G.btnPresses;
+
+    const roast = roasts.button[Math.min(G.btnPresses-1, roasts.button.length-1)];
+    showRoast(roast, window.innerWidth/2-100, window.innerHeight/2+80);
+    showDamage(window.innerWidth/2, window.innerHeight/2-30, '-1 PATIENCE', '#ff4444');
+
+    switch(G.btnPresses) {
+        case 1:
+            u3.style.transform = 'rotate(180deg)';
+            screenShake(); sfx('glitch');
+            setTimeout(() => u3.style.transform = '', 1200);
+            break;
+        case 2:
+            u3.style.background = '#111'; u3.style.transition = 'background 0.5s';
+            btn.style.boxShadow = '0 8px 25px rgba(255,0,0,0.8)';
+            break;
+        case 3:
+            btn.style.position = 'absolute';
+            btn.style.top = rand(80, window.innerHeight-100)+'px';
+            btn.style.left = rand(50, window.innerWidth-200)+'px';
+            break;
+        case 4:
+            showJumpscare('⚠️ VIRUS ⚠️', 1000);
+            break;
+        case 5:
+            u3.style.animation = 'invertFlash 0.5s ease 3';
+            setTimeout(() => u3.style.animation = '', 1500);
+            showRoast("The button cares about you.\nBut it can't help you escape.", window.innerWidth/2-150, window.innerHeight/2-100);
+            break;
+        default:
+            // Spawn fakes
+            if (G.btnPresses < 12) {
+                const fake = document.createElement('button');
+                fake.className = 'fake-button';
+                fake.textContent = 'EXIT';
+                fake.style.top = rand(80, window.innerHeight-80)+'px';
+                fake.style.left = rand(20, window.innerWidth-150)+'px';
+                fake.onclick = e => {
+                    e.stopPropagation(); sfx('error'); G.attempts++; updateHud();
+                    showDamage(e.clientX, e.clientY, 'FAKE!', '#ff4444');
+                    showRoast("Wrong button. They all look the same, don't they?", e.clientX, e.clientY-50);
+                    fake.style.animation = 'spin 0.5s ease';
+                    setTimeout(() => fake.remove(), 500);
+                };
+                $('fakeButtonContainer').appendChild(fake);
+            }
+
+            // Clues
+            if (G.btnPresses >= 7) {
+                const clue = document.createElement('div');
+                clue.className = 'clue-text';
+                clue.textContent = G.btnPresses >= 10 ? '👀 Check the bottom-right corner...' : 'The exit isn\'t a button...';
+                clue.style.top = rand(100, window.innerHeight-50)+'px';
+                clue.style.left = rand(20, window.innerWidth-250)+'px';
+                clue.style.color = `rgba(${G.btnPresses>9?'0,255,255':'100,100,100'},${0.2+G.btnPresses*0.05})`;
+                $('clueContainer').appendChild(clue);
+            }
+
+            if (G.btnPresses >= 8) {
+                $('secretPixel').style.display = 'block';
+                $('u3Counter').style.color = 'rgba(0,255,255,0.5)';
+            }
+            if (G.btnPresses === 10) showAch('button_maniac');
+            break;
+    }
+}
+
+// ===== UNIVERSE 4 =====
+let nameInterval, colorInterval;
+const passReqs = [
+    "Must contain at least 1 uppercase letter",
+    "Actually, must contain NO uppercase letters",
+    "Must be exactly π characters long",
+    "Must contain an emoji 😈",
+    "Must contain the phrase 'help me'",
+    "Must contain the sound of one hand clapping",
+    "Requirements unclear. Good luck.",
+    "HINT: You can't submit this. Try right-clicking the button.",
+];
+const colorOpts = [
+    ["Red","Blue","Green"],["Despair","Regret","Suffering"],
+    ["#FF0000","Undefined","NaN"],["The Void","More Void","Extra Void"],
+    ["Yes","No","Why are you still trying"],
+];
+
+function initU4() {
+    G.formAttempts = 0;
+    $('nameInput').value = ''; $('ageInput').value = '';
+    $('passwordInput').value = '';
+    $('formError').textContent = '';
+    $('passReq').textContent = passReqs[0];
+    $('formHint').style.color = 'rgba(255,255,255,0.15)';
+
+    // Rebuild form if it was destroyed
+    if (!$('submitBtn')) {
+        const form = $('evilForm');
+        form.innerHTML = `<div class="form-title">📋 Complete This Form To Exit</div>
+            <div class="form-group"><label class="form-label">Your Name:</label>
+            <input type="text" class="form-input" id="nameInput" placeholder="Enter your name..." autocomplete="off"></div>
+            <div class="form-group"><label class="form-label">Your Age:</label>
+            <input type="number" class="form-input" id="ageInput" placeholder="Enter your age..." autocomplete="off"></div>
+            <div class="form-group"><label class="form-label" id="colorLabel">Favorite Color:</label>
+            <select class="form-select" id="colorSelect"><option value="">Select...</option></select></div>
+            <div class="form-group"><label class="form-label">Password:</label>
+            <input type="password" class="form-input" id="passwordInput" placeholder="Create password..." autocomplete="off">
+            <div class="password-req" id="passReq">${passReqs[0]}</div></div>
+            <button class="submit-btn" id="submitBtn">SUBMIT</button>
+            <div class="form-error" id="formError"></div>
+            <div class="form-hint" id="formHint">Hint: Maybe this form can't be completed normally...</div>`;
+        $('submitBtn').onclick = submitForm;
+    }
+    $('submitBtn').onclick = submitForm;
+
+    // Name corruption
+    if (nameInterval) clearInterval(nameInterval);
+    nameInterval = setInterval(() => {
+        const inp = $('nameInput');
+        if (!inp || inp.value.length < 1 || !$('universe-4').classList.contains('active')) return;
+        const chars = inp.value.split('');
+        const i = rand(0, chars.length-1);
+        chars[i] = pick('ẍ̷q̶@#$%ñ£€¥∞µ∑'.split(''));
+        inp.value = chars.join('');
+    }, 2500);
+
+    // Color option cycling
+    let ci = 0;
+    if (colorInterval) clearInterval(colorInterval);
+    colorInterval = setInterval(() => {
+        if (!$('universe-4').classList.contains('active')) return;
+        ci = (ci+1) % colorOpts.length;
+        const sel = $('colorSelect');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">Select...</option>';
+        colorOpts[ci].forEach(o => {
+            const op = document.createElement('option');
+            op.value = o.toLowerCase(); op.textContent = o; sel.appendChild(op);
+        });
+    }, 3500);
+
+    // Context menu for this universe
+    $('universe-4').oncontextmenu = e => {
+        e.preventDefault();
+        const menu = $('contextMenu');
+        menu.style.display = 'block';
+        menu.style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
+        menu.style.top = Math.min(e.clientY, window.innerHeight - 200) + 'px';
+    };
+}
+
+function submitForm() {
+    G.formAttempts++; G.attempts++; updateHud();
+    sfx('error'); screenShake();
+    showDamage(window.innerWidth/2, window.innerHeight/2-60, 'REJECTED!', '#ff4444');
+
+    const pi = Math.min(G.formAttempts-1, passReqs.length-1);
+    const pr = $('passReq');
+    if (pr) pr.textContent = passReqs[pi];
+
+    const errors = [
+        "❌ Error: Invalid everything.",
+        "❌ Error: You exist in the wrong universe for this form.",
+        "❌ Error: Form rejected your entire vibe.",
+        "❌ Error: Password doesn't contain enough existential dread.",
+        "❌ Error: Your age is quantum and cannot be observed.",
+        "❌ Seriously. Right-click the submit button. Do it.",
+        "❌ RIGHT. CLICK. THE. SUBMIT. BUTTON.",
+        "❌ I literally cannot make this more obvious.",
+    ];
+    const fe = $('formError');
+    if (fe) {
+        fe.textContent = errors[Math.min(G.formAttempts-1, errors.length-1)];
+        fe.style.animation = 'none';
+        setTimeout(() => fe.style.animation = 'shake 0.5s ease', 10);
+    }
+
+    if (G.formAttempts >= 3) {
+        const fh = $('formHint');
+        if (fh) { fh.textContent = '💡 RIGHT-CLICK the submit button → Delete Element'; fh.style.color = 'rgba(255,255,255,0.5)'; }
+    }
+
+    // Shake the form wildly
+    if (G.formAttempts >= 4) {
+        $('evilForm').style.animation = 'violentShake 0.5s ease';
+        setTimeout(() => $('evilForm').style.animation = '', 500);
+    }
+}
+
+function contextAction(action) {
+    $('contextMenu').style.display = 'none';
+    if (action === 'delete') {
+        const btn = $('submitBtn');
+        if (btn) {
+            btn.style.animation = 'melt 0.6s ease forwards';
+            sfx('glitch'); screenGlitch();
+            setTimeout(() => {
+                btn.remove();
+                showAch('form_destroyer');
+                sfx('success');
+                $('evilForm').innerHTML = `<div class="form-title" style="color:var(--neon-green);">✅ FORM DESTROYED</div>
+                    <p style="color:white;text-align:center;margin:20px 0;">You deleted the submit button.<br>The form cannot control you anymore.<br>You are free.</p>
+                    <button class="submit-btn" style="background:linear-gradient(135deg,var(--neon-green),var(--neon-cyan));"
+                        onclick="completeUniverse(4)">🚪 EXIT THIS UNIVERSE</button>`;
+            }, 600);
+        }
+    } else if (action === 'inspect') {
+        showRoast("Inspecting... the void stares back.", window.innerWidth/2-100, window.innerHeight/2);
+    } else if (action === 'viewSource') {
+        showRoast("Source code: chaos, regret, and questionable CSS.", window.innerWidth/2-120, window.innerHeight/2);
+    } else if (action === 'hack') {
+        showRoast("Hacking... access denied. Try 'Delete Element'.", window.innerWidth/2-100, window.innerHeight/2);
+        staticFlash(500);
+    } else if (action === 'destroy') {
+        showRoast("You can't destroy what's already broken.", window.innerWidth/2-120, window.innerHeight/2);
+        screenShake('heavy');
+    }
+}
+
+document.addEventListener('click', () => { $('contextMenu').style.display = 'none'; });
+
+// ===== UNIVERSE 5 =====
+let loreInterval;
+
+function initU5() {
+    G.loreIdx = 0;
+    $('loreContent').innerHTML = '';
+    $('codeInput').value = '';
+    $('loadingBar').style.width = '99%';
+    $('loadingPercent').textContent = '99%';
+    $('loadingPercent').style.color = 'var(--neon-cyan)';
+
+    if (loreInterval) clearInterval(loreInterval);
+    loreInterval = setInterval(() => {
+        if (!$('universe-5').classList.contains('active')) return;
+        if (G.loreIdx >= loreData.length) G.loreIdx = 0;
+        const line = document.createElement('div');
+        line.className = 'lore-line';
+        const text = loreData[G.loreIdx];
+        line.textContent = text;
+        if (text.includes('PARALLAX')) line.classList.add('highlight');
+        $('loreContent').appendChild(line);
+        while ($('loreContent').children.length > 5) $('loreContent').removeChild($('loreContent').firstChild);
+        G.loreIdx++;
+    }, 2800);
+
+    // Escalating hints
+    let hi = 0;
+    const hints = [
+        "The answer is hidden in the scrolling text above...",
+        "Read the green highlighted text carefully...",
+        "The code starts with P...",
+        "It's PARALLAX. Just type PARALLAX.",
+    ];
+    const hintInterval = setInterval(() => {
+        if (!$('universe-5').classList.contains('active')) { clearInterval(hintInterval); return; }
+        hi = Math.min(hi+1, hints.length-1);
+        $('waitMsg').textContent = hints[hi];
+    }, 18000);
+
+    $('codeInput').onkeyup = e => {
+        const val = $('codeInput').value.trim().toUpperCase();
+        if (val === 'PARALLAX') {
+            sfx('success'); showAch('lore_nerd');
+            if (loreInterval) clearInterval(loreInterval);
+            $('loadingBar').style.width = '100%';
+            $('loadingPercent').textContent = '100%';
+            $('loadingPercent').style.color = 'var(--neon-green)';
+            showDamage(window.innerWidth/2, window.innerHeight/2-80, 'DECODED!', '#39ff14');
+            setTimeout(() => completeUniverse(5), 1500);
+        } else if (e.key === 'Enter' && val.length > 0) {
+            sfx('error'); screenShake(); G.attempts++; updateHud();
+            showRoast("Wrong code. The loading bar mocks you.", window.innerWidth/2-100, window.innerHeight/2-100);
+            showDamage(window.innerWidth/2, window.innerHeight/2, 'WRONG!', '#ff4444');
+        }
+    };
+}
+
+// ===== UNIVERSE 6 =====
+let knockSeq = [];
+const correctKnock = ['TL','BR','C','C','C'];
+
+function initU6() {
+    knockSeq = []; G.roastIdx = 0;
+    $('knockCounter').textContent = '';
+    $('cleanTitle').textContent = 'Welcome to a Normal Website';
+    $('cleanSubtitle').textContent = 'Everything here works perfectly. Trust us.';
+
+    // Nav buttons
+    document.querySelectorAll('#universe-6 .clean-nav-item').forEach(btn => {
+        btn.onclick = e => {
+            sfx('click'); G.attempts++; G.roastIdx++; updateHud();
+            const id = btn.dataset.id;
+            const r = roasts.nav[id] || pick(roasts.general);
+            showRoast(r, e.clientX, e.clientY - 60);
+            showDamage(e.clientX, e.clientY, '-1 DIGNITY', '#ff4444');
+
+            // Website reacts
+            if (G.roastIdx >= 3) {
+                $('cleanTitle').textContent = 'Stop Clicking Random Buttons';
+                $('cleanSubtitle').textContent = 'Try something else. Like a secret knock pattern.';
+            }
+            if (G.roastIdx >= 5) {
+                document.querySelector('.knock-hint').style.color = 'rgba(0,0,0,0.3)';
+            }
+            if (G.roastIdx >= 7) {
+                $('cleanTitle').textContent = 'I\'m Losing Patience';
+                $('cleanSubtitle').textContent = 'TOP-LEFT → BOTTOM-RIGHT → CENTER × 3. DO IT.';
+            }
+        };
+    });
+
+    // Knock zones
+    $('zoneTL').onclick = () => knockClick('TL');
+    $('zoneBR').onclick = () => knockClick('BR');
+    $('zoneC').onclick = () => knockClick('C');
+}
+
+function knockClick(zone) {
+    sfx('knock');
+    knockSeq.push(zone);
+    $('knockCounter').textContent = `🔊 Knock ${knockSeq.length}/5`;
+    showDamage(window.innerWidth/2, window.innerHeight/2, '*KNOCK*', '#ffff00');
+
+    const ci = knockSeq.length - 1;
+    if (knockSeq[ci] !== correctKnock[ci]) {
+        knockSeq = [];
+        sfx('error');
+        showRoast("Wrong pattern! TL → BR → C → C → C", window.innerWidth/2-120, window.innerHeight/2+40);
+        $('knockCounter').textContent = '❌ Wrong! Reset.';
+        return;
+    }
+
+    if (knockSeq.length === correctKnock.length) {
+        showAch('four_percent');
+        sfx('success');
+        showRoast("Okay that was actually funny. Fine. Leave.\nI respect you. Maybe 4%.", window.innerWidth/2-150, window.innerHeight/2);
+        $('cleanTitle').textContent = '😤 Fine. You Win.';
+        $('cleanSubtitle').textContent = 'I respect you. A little. Maybe 4%.';
+        setTimeout(() => completeUniverse(6), 2500);
+    }
+}
+
+// ===== UNIVERSE 7 =====
+function initU7() {
+    G.u7Phase = 0; G.u7Clicked = false;
+    const chaos = $('chaosLayer');
+    chaos.innerHTML = '';
+    $('hoverProgress').style.display = 'none';
+    $('hoverProgressBar').style.width = '0%';
+
+    // Chaos elements
+    const items = ['⚠️','💀','🌀','404','ERR','???','🔴','🔵','⭐','💥','👁️','☠️','🕳️','∞','NULL'];
+    for (let i = 0; i < 30; i++) {
+        const el = document.createElement('div');
+        el.style.cssText = `position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;
+            font-size:${rand(14,45)}px;opacity:0.25;pointer-events:none;
+            animation:float ${rand(3,8)}s ease infinite;animation-delay:${Math.random()*3}s;`;
+        el.textContent = pick(items);
+        chaos.appendChild(el);
+    }
+
+    // Floating mini popups
+    for (let i = 0; i < 4; i++) {
+        const mp = document.createElement('div');
+        mp.style.cssText = `position:absolute;left:${rand(5,80)}%;top:${rand(10,80)}%;
+            background:rgba(0,0,128,0.5);border:2px outset #ddd;padding:8px;color:white;
+            font-family:sans-serif;font-size:10px;pointer-events:none;opacity:0.4;
+            animation:float ${rand(4,7)}s ease infinite;`;
+        mp.textContent = pick(['Error','Warning','Alert','Panic']);
+        chaos.appendChild(mp);
+    }
+
+    showMatrix(true);
+    showEyes(true);
+    setTimeout(() => { showMatrix(false); showEyes(false); }, 5000);
+
+    const portal = $('finalPortal');
+    portal.innerHTML = 'WALK<br>THROUGH<br>ME';
+    portal.style.cursor = 'pointer';
+
+    portal.onclick = e => {
+        e.stopPropagation();
+        if (G.u7Clicked) return;
+        G.u7Clicked = true;
+        G.attempts++; updateHud();
+        showFinalPopup();
+    };
+}
+
+function showFinalPopup() {
+    document.querySelectorAll('.final-popup').forEach(p => p.remove());
+    const popup = document.createElement('div');
+    popup.className = 'final-popup';
+
+    if (G.u7Phase === 0) {
+        popup.innerHTML = `<h2>Are you sure you want to escape?</h2>
+            <button class="final-btn yes" onclick="finalChoice('y1')">YES</button>
+            <button class="final-btn no" onclick="finalChoice('n1')">NO</button>`;
+    } else if (G.u7Phase === 1) {
+        popup.innerHTML = `<h2>Are you REALLY sure?</h2>
+            <button class="final-btn yes" onclick="finalChoice('y2')">YES REALLY</button>
+            <button class="final-btn no" onclick="finalChoice('n2')">NO ACTUALLY</button>`;
+    } else {
+        popup.innerHTML = `<h2>You keep clicking buttons.</h2>
+            <p style="color:rgba(255,255,255,0.7);margin:15px 0;">
+            Maybe... don't click anything.<br>Just hover over the portal.<br>Stay there for 3 seconds.<br>No clicking. Just... exist.</p>
+            <button class="final-btn yes" onclick="finalChoice('hint')">I understand</button>`;
+    }
+
+    $('universe-7').appendChild(popup);
+    sfx('popup');
+}
+
+function finalChoice(c) {
+    document.querySelectorAll('.final-popup').forEach(p => p.remove());
+    G.attempts++; updateHud();
+
+    switch(c) {
+        case 'y1':
+            G.u7Phase = 1; G.u7Clicked = false;
+            showRoast("Are you though? ARE YOU?", window.innerWidth/2-80, window.innerHeight/2+100);
+            setTimeout(() => { G.u7Clicked = true; showFinalPopup(); }, 1000);
+            break;
+        case 'n1':
+            G.u7Clicked = false;
+            showRoast("Smart. Stay here forever.\n...just kidding. Try the portal again.", window.innerWidth/2-120, window.innerHeight/2);
+            break;
+        case 'y2':
+            G.u7Phase = 2; showFinalPopup();
+            break;
+        case 'n2':
+            G.u7Phase = 0; G.u7Clicked = false;
+            showRoast("Make up your mind!", window.innerWidth/2-80, window.innerHeight/2);
+            break;
+        case 'hint':
+            setupHover();
+            break;
+    }
+}
+
+function setupHover() {
+    const portal = $('finalPortal');
+    portal.onclick = null;
+    portal.style.cursor = 'none';
+    $('hoverProgress').style.display = 'block';
+
+    let ht = 0, hInterval;
+    const startHover = () => {
+        ht = 0;
+        portal.innerHTML = 'WALKING<br>THROUGH...';
+        $('hoverProgressBar').style.width = '0%';
+        hInterval = setInterval(() => {
+            ht++;
+            $('hoverProgressBar').style.width = (ht/3*100) + '%';
+            if (ht >= 3) {
+                clearInterval(hInterval);
+                showAch('actually_free');
+                completeUniverse(7);
+            }
+        }, 1000);
+    };
+    const endHover = () => {
+        clearInterval(hInterval);
+        portal.innerHTML = 'WALK<br>THROUGH<br>ME';
+        $('hoverProgressBar').style.width = '0%';
+        if (ht > 0 && ht < 3) showRoast("Stay in the portal! Don't leave!", window.innerWidth/2-100, window.innerHeight/2+100);
+    };
+
+    portal.addEventListener('mouseenter', startHover);
+    portal.addEventListener('mouseleave', endHover);
+    portal.addEventListener('touchstart', e => { e.preventDefault(); startHover(); });
+    portal.addEventListener('touchend', endHover);
+
+    showRoast("Hover over the portal for 3 seconds.\nDon't click. Just... be there.", window.innerWidth/2-140, 80);
+}
+
+// ===== VICTORY =====
+function showVictory() {
+    sfx('victory');
+    localStorage.setItem('_we', '1');
+    showScreen('victory-screen');
+    hideHud();
+    if (G.timerInterval) clearInterval(G.timerInterval);
+
+    const sec = Math.floor((Date.now() - G.startTime) / 1000);
+    const min = Math.floor(sec / 60);
+    if (sec < 300) showAch('speedrunner');
+    if (G.attempts >= 25) showAch('persistent');
+
+    const msgs = [
+        "You escaped The Worst Website in the Multiverse.",
+        "Congratulations. Seriously.", "...",
+        "The link has been shared to your clipboard.",
+        "(It hasn't. But imagine if it had.)",
+        "You will now make this someone else's problem.",
+        "Goodbye. Until you inevitably come back.",
+    ];
+    const mc = $('victoryMessages');
+    mc.innerHTML = '';
+    msgs.forEach((m, i) => {
+        const p = document.createElement('p');
+        p.textContent = m;
+        p.style.animation = `fadeIn 0.5s ease ${1+i*0.7}s both`;
+        mc.appendChild(p);
+    });
+
+    $('victoryStats').innerHTML = `
+        <div class="stat-line">⏱️ Time: ${min}m ${sec%60}s</div>
+        <div class="stat-line">☠️ Attempts: ${G.attempts}</div>
+        <div class="stat-line">🌌 Universes: ${G.completed.length}/7</div>
+        <div class="stat-line">🏆 Achievements: ${G.achievements.length}/${Object.keys(achData).length}</div>
+        <div class="stat-line">🔘 Buttons Pressed: ${G.btnPresses}</div>
+        <div class="stat-line">📋 Forms Destroyed: ${G.formAttempts > 0 ? 1 : 0}</div>
+        <div class="stat-line">🔄 Total Visits: ${G.visits}</div>
+    `;
+}
+
+$('shareBtn').onclick = () => {
+    const text = `🌌 I escaped The Worst Website in the Multiverse!\n☠️ Attempts: ${G.attempts}\n🏆 Achievements: ${G.achievements.length}/${Object.keys(achData).length}\n🔘 Buttons: ${G.btnPresses}\nCan YOU escape? 👉`;
+    if (navigator.share) {
+        navigator.share({title:'Escape The Worst Website', text});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() =>
+            showRoast("Copied! Now go ruin someone's day. 😈", window.innerWidth/2-120, window.innerHeight/2));
+    }
+};
+
+$('playAgainBtn').onclick = () => location.reload();
+
+// ===== GLOBAL EVENTS =====
+document.addEventListener('contextmenu', e => {
+    if (!$('universe-4').classList.contains('active')) e.preventDefault();
+});
+
+// Random ambient scares
+setInterval(() => {
+    if (G.universe < 1 || G.universe > 7) return;
+    const r = Math.random();
+    if (r > 0.92) {
+        showNotification(pick(['⚠️','📧','🔔','💀','👁️']),
+            pick(['System','Unknown','The Void','Error','Reality']),
+            pick(['Someone is watching.','Your cursor data is being sold.',
+                'We know where you live. (On this website.)',
+                'Fun fact: you blink 15-20 times per minute.',
+                'Behind you.','This notification is sentient.',
+                'Your RAM is crying.']));
+    } else if (r > 0.88) {
+        showEyes(true);
+        setTimeout(() => showEyes(false), 2000);
+    } else if (r > 0.85) {
+        staticFlash(150);
+    }
+}, 8000);
+
+// Stuck detection
+let lastAttemptTime = Date.now();
+setInterval(() => {
+    if (G.universe < 1) return;
+    const elapsed = (Date.now() - lastAttemptTime) / 1000;
+    if (elapsed > 30 && G.universe > 0 && G.universe <= 7) {
+        showRoast(pick(roasts.stuck), rand(50, window.innerWidth-300), rand(100, window.innerHeight-100));
+        lastAttemptTime = Date.now();
+    }
+}, 15000);
+</script>
+</body>
+</html>
