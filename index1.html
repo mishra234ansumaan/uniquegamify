@@ -2655,7 +2655,19 @@ updateHud = function() { lastAttemptTime = Date.now(); origUpdateHud(); };
 console.log('%c🌌 ESCAPE THE WORST WEBSITE 🌌', 'font-size:20px;color:cyan;font-weight:bold;');
 console.log('%cLooking at the console? Smart. But the answers aren\'t here.', 'color:pink;font-size:14px;');
 console.log('%c(Okay fine. Universe 5 code: PARALLAX. Don\'t tell anyone.)', 'color:#333;font-size:10px;');
-
+// Konami code
+let konamiSeq = [];
+const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+document.addEventListener('keydown', e => {
+    konamiSeq.push(e.key);
+    if (konamiSeq.length > konami.length) konamiSeq.shift();
+    if (JSON.stringify(konamiSeq) === JSON.stringify(konami)) {
+        sfx('success');
+        showRoast("🎮 Konami Code! You unlocked... absolutely nothing.", window.innerWidth/2-150, window.innerHeight/2);
+        document.body.style.animation = 'rainbow 2s linear';
+        setTimeout(() => document.body.style.animation = '', 2000);
+    }
+});
  
 </script>
 </body>
